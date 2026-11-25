@@ -1,0 +1,244 @@
+/* ==========================================================================
+   VITRINA · components.css
+   Все компоненты используют только семантические токены (--c-*, --r-*),
+   поэтому автоматически перекрашиваются под тему mono / cocoa / noir.
+   Префикс классов: v-   ·   модификаторы: --name   ·   части: __name
+   ========================================================================== */
+
+/* ---------- 0. Плейсхолдер фото (пока нет реальных снимков) ---------- */
+.v-ph {
+  position: relative; overflow: hidden;
+  background:
+    repeating-linear-gradient(135deg, transparent 0 14px, color-mix(in srgb, var(--c-ink) 5%, transparent) 14px 15px),
+    linear-gradient(160deg, var(--c-surface-2), color-mix(in srgb, var(--c-ink) 14%, var(--c-surface-2)));
+  border-radius: var(--r-media);
+  aspect-ratio: var(--ratio, 4 / 5);
+  display: grid; place-items: end start;
+}
+.v-ph::after {
+  content: attr(data-label);
+  font: 600 10px/1.3 var(--font-body); letter-spacing: .14em; text-transform: uppercase;
+  color: var(--c-ink-2); padding: 10px 12px; max-width: 90%;
+}
+.v-ph--circle { border-radius: 50%; aspect-ratio: 1; }
+.v-ph--cutout { background: radial-gradient(ellipse 34% 48% at 50% 52%, color-mix(in srgb, var(--c-ink) 30%, var(--c-bg)) 97%, transparent 100%); border-radius: 0; }
+
+/* ---------- 1. Кнопки ---------- */
+.btn {
+  --_bg: var(--c-brand); --_fg: var(--c-brand-ink); --_bd: var(--c-brand);
+  display: inline-flex; align-items: center; justify-content: center; gap: .6em;
+  height: var(--btn-height); padding-inline: 28px;
+  font-family: var(--font-body); font-size: var(--fs-button); font-weight: 700;
+  letter-spacing: var(--tracking-button); text-transform: uppercase; white-space: nowrap;
+  background: var(--_bg); color: var(--_fg); border: 1px solid var(--_bd);
+  border-radius: var(--r-button);
+  transition: background var(--dur-base) var(--ease), color var(--dur-base) var(--ease), transform var(--dur-fast) var(--ease), border-color var(--dur-base) var(--ease);
+}
+.btn:hover { --_bg: color-mix(in srgb, var(--c-brand) 85%, var(--c-bg)); }
+.btn:active { transform: translateY(1px); }
+.btn .arrow { transition: transform var(--dur-base) var(--ease); }
+.btn:hover .arrow { transform: translateX(4px); }
+
+.btn--outline { --_bg: transparent; --_fg: var(--c-ink); --_bd: currentColor; }
+.btn--outline:hover { --_bg: var(--c-ink); --_fg: var(--c-bg); --_bd: var(--c-ink); }
+.btn--light { --_bg: var(--c-surface); --_fg: var(--c-ink); --_bd: var(--c-surface); }
+.btn--sm { height: 38px; padding-inline: 18px; font-size: 11px; }
+.btn--lg { height: 56px; padding-inline: 36px; }
+/* В теме cocoa кнопки — не капс, а «живой» регистр (Order Online →) */
+[data-theme="cocoa"] .btn { text-transform: none; letter-spacing: 0; font-size: .9375rem; font-weight: 600; }
+
+/* Текстовая ссылка с подчёркиванием: «EXPLORE NEW IN», «SHOP MEN →», «VIEW ALL» */
+.link-arrow {
+  display: inline-flex; align-items: center; gap: .5em;
+  font-size: var(--fs-button); font-weight: 700; letter-spacing: var(--tracking-button); text-transform: uppercase;
+  padding-bottom: 4px; background: linear-gradient(currentColor 0 0) 0 100% / 100% 1px no-repeat;
+  transition: background-size var(--dur-base) var(--ease);
+}
+.link-arrow:hover { background-size: 40% 1px; }
+[data-theme="cocoa"] .link-arrow { text-transform: none; letter-spacing: 0; font-size: .875rem; font-weight: 600; background-size: 0 1px; }
+[data-theme="cocoa"] .link-arrow:hover { background-size: 100% 1px; }
+
+/* Круглая иконка-кнопка (→ в карточке напитка, стрелки слайдера, ↓ scroll) */
+.btn-icon {
+  width: 40px; height: 40px; flex: none; border-radius: 50%;
+  display: inline-grid; place-items: center;
+  background: var(--c-brand); color: var(--c-brand-ink);
+  transition: transform var(--dur-base) var(--ease), background var(--dur-base);
+}
+.btn-icon:hover { transform: scale(1.08); }
+.btn-icon--ghost { background: transparent; color: var(--c-ink); border: 1px solid var(--c-line); }
+.btn-icon--sm { width: 28px; height: 28px; }
+.btn-icon svg { width: 16px; height: 16px; }
+
+/* ---------- 2. Мелочи: чипы, бейдж-печать, рейтинг, степпер ---------- */
+.v-chip {
+  display: inline-flex; align-items: center; gap: 6px;
+  height: 30px; padding-inline: 14px; border-radius: var(--r-pill);
+  border: 1px solid currentColor; font-size: 11px; font-weight: 600; letter-spacing: .14em; text-transform: uppercase;
+}
+.v-chip--solid { background: var(--c-brand); color: var(--c-brand-ink); border-color: var(--c-brand); }
+.v-chip--tilt { transform: rotate(var(--tilt, -8deg)); }
+
+/* Круглая печать «ЛУЧШИЙ ВЫБОР» */
+.v-stamp {
+  width: 84px; height: 84px; border-radius: 50%; display: grid; place-items: center; text-align: center;
+  background: var(--c-brand); color: var(--c-brand-ink);
+  font: 700 10px/1.2 var(--font-body); letter-spacing: .12em; text-transform: uppercase;
+  box-shadow: 0 0 0 4px var(--c-bg), 0 0 0 5px var(--c-brand);
+  transform: rotate(-10deg);
+}
+
+.v-rating { display: inline-flex; align-items: center; gap: 2px; color: var(--c-accent); font-size: 14px; }
+.v-rating b { color: var(--c-ink); font-weight: 700; margin-left: 8px; font-size: var(--fs-small); }
+.v-rating span.t-muted { margin-left: 4px; font-size: var(--fs-caption); }
+
+.v-stepper {
+  display: inline-flex; align-items: center; height: 40px; border: 1px solid var(--c-line); border-radius: var(--r-input);
+}
+.v-stepper button { width: 40px; height: 100%; font-size: 18px; color: var(--c-ink-2); }
+.v-stepper output { min-width: 24px; text-align: center; font-weight: 700; }
+
+/* ---------- 3. Поля ввода и подписка ---------- */
+.v-input {
+  height: 48px; width: 100%; padding-inline: 18px;
+  background: var(--c-surface); border: 1px solid var(--c-line); border-radius: var(--r-input);
+  color: var(--c-ink); outline: none; transition: border-color var(--dur-base);
+}
+.v-input::placeholder { color: var(--c-muted); }
+.v-input:focus { border-color: var(--c-ink); }
+
+.v-subscribe { display: flex; align-items: center; background: var(--c-surface); border-radius: var(--r-input); padding: 4px; border: 1px solid var(--c-line); max-width: 440px; width: 100%; }
+.v-subscribe input { flex: 1; min-width: 0; background: none; border: 0; outline: none; padding-inline: 16px; height: 44px; color: var(--c-ink); }
+.v-subscribe input::placeholder { color: var(--c-muted); }
+.v-subscribe .btn-icon { width: 44px; height: 44px; border-radius: var(--r-input); }
+
+/* ---------- 4. Шапка ---------- */
+.v-topbar {
+  background: var(--c-inverse-bg); color: var(--c-inverse-ink);
+  font-size: 10.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase;
+}
+.v-topbar .container { display: flex; justify-content: space-between; align-items: center; min-height: 34px; gap: 16px; }
+.v-topbar nav { display: flex; gap: 14px; }
+.v-topbar nav a + a::before { content: "|"; margin-right: 14px; opacity: .4; }
+
+.v-header .container { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; min-height: 76px; gap: 24px; }
+.v-header__nav { display: flex; gap: 28px; font-size: 11.5px; font-weight: 600; letter-spacing: .12em; text-transform: uppercase; }
+.v-header__nav a { position: relative; padding-block: 6px; }
+.v-header__nav a[aria-current]::after, .v-header__nav a:hover::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 1.5px; background: currentColor; }
+.v-header__logo { font-family: var(--font-display); font-weight: var(--display-weight); font-size: 30px; letter-spacing: .06em; text-transform: var(--display-transform); line-height: 1; text-align: center; }
+.v-header__logo small { display: block; font: 600 8px/1 var(--font-body); letter-spacing: .3em; margin-top: 4px; color: var(--c-muted); }
+.v-header__tools { display: flex; justify-content: flex-end; align-items: center; gap: 22px; font-size: 10.5px; font-weight: 600; letter-spacing: .1em; text-transform: uppercase; }
+.v-header__tools a { display: inline-flex; align-items: center; gap: 8px; }
+.v-header__tools svg { width: 18px; height: 18px; }
+/* Вариант «логотип слева, меню по центру» (кафе, кондитерская) */
+.v-header--left .container { grid-template-columns: auto 1fr auto; }
+.v-header--left .v-header__logo { text-align: left; }
+.v-header--left .v-header__nav { justify-content: center; }
+[data-theme="cocoa"] .v-header__nav { text-transform: none; letter-spacing: 0; font-size: .9rem; font-weight: 500; }
+@media (max-width: 900px) { .v-header__nav, .v-header__tools span { display: none; } .v-header .container { grid-template-columns: 1fr auto 1fr; } }
+
+/* ---------- 5. Заголовок секции: «BEST OF GAZU ……… VIEW ALL», «Our Signature Drinks —» ---------- */
+.v-section-head { display: flex; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: var(--space-7); }
+.v-section-head__title { display: flex; align-items: center; gap: 20px; flex: 1; }
+.v-section-head__title::after { content: ""; flex: 0 1 64px; height: 1px; background: currentColor; }
+.v-section-head--long .v-section-head__title::after { flex: 1 1 auto; }
+.v-section-head--plain .v-section-head__title::after { display: none; }
+
+/* ---------- 6. HERO ---------- */
+/* 6a. Мега-слово + фигура поверх (GAZU). Буквы — за моделью, модель «прорезает» слово */
+.v-hero-mega { position: relative; overflow: hidden; padding-block: var(--space-8) var(--space-7); min-height: min(92vh, 860px); display: grid; }
+.v-hero-mega__word { position: absolute; inset-inline: 0; top: 50%; transform: translateY(-58%); text-align: center; z-index: 1; pointer-events: none; white-space: nowrap; }
+.v-hero-mega__figure { position: absolute; left: 50%; bottom: 0; transform: translateX(-46%); width: min(38vw, 440px); height: 92%; z-index: 2; }
+.v-hero-mega__figure .v-ph { height: 100%; aspect-ratio: auto; }
+.v-hero-mega__content { position: relative; z-index: 3; display: grid; grid-template-rows: auto 1fr auto; height: 100%; }
+.v-hero-mega__foot { display: flex; justify-content: space-between; align-items: end; gap: 24px; }
+
+/* 6b. Сплит: текст слева, фото справа (Coffee, Печём, Caké) */
+.v-hero-split { display: grid; gap: var(--space-7); align-items: center; grid-template-columns: 1fr; }
+@media (min-width: 900px) { .v-hero-split { grid-template-columns: 5fr 7fr; } }
+.v-hero-split__text { display: flex; flex-direction: column; gap: var(--space-5); }
+.v-hero-split__media { position: relative; }
+
+/* 6c. Обрамлённый hero (Печём сегодня): тёмная рамка, внутри скруглённое фото */
+.v-hero-framed { background: var(--c-inverse-bg); padding: var(--space-4); }
+.v-hero-framed__inner { border-radius: var(--r-section); overflow: hidden; position: relative; background: var(--c-surface-2); }
+
+/* ---------- 7. Полоса категорий (GAZU: MEN / WOMEN / KIDS на чёрном) ---------- */
+.v-category { display: grid; grid-template-columns: 110px 1fr; gap: 20px; align-items: start; }
+.v-category .v-ph { --ratio: 4 / 5; }
+.v-category__title { font-family: var(--font-display); font-weight: var(--display-weight); text-transform: var(--display-transform); font-size: 1.25rem; letter-spacing: .04em; margin: 6px 0 12px; }
+.v-category__text { font-size: var(--fs-small); color: var(--c-muted); margin-bottom: 16px; max-width: 18ch; }
+
+/* ---------- 8. Карточки ---------- */
+/* 8a. Товар (BEST OF GAZU) */
+.v-product { display: flex; flex-direction: column; gap: 12px; }
+.v-product__media { position: relative; }
+.v-product__media .v-ph { --ratio: 3 / 4; }
+.v-product__fav { position: absolute; top: 10px; right: 10px; width: 30px; height: 30px; border-radius: 50%; background: var(--c-surface); display: grid; place-items: center; }
+.v-product__fav svg { width: 14px; height: 14px; }
+.v-product__name { font-size: var(--fs-small); font-weight: 600; }
+.v-product__price { font-size: var(--fs-small); color: var(--c-muted); }
+.v-product__media img, .v-product__media .v-ph { transition: transform var(--dur-slow) var(--ease-out); }
+.v-product:hover .v-product__media .v-ph { transform: scale(1.03); }
+.v-product__media { overflow: hidden; border-radius: var(--r-media); }
+
+/* 8b. Карточка с подписью-плашкой (Signature Drinks / Bestsellers) */
+.v-tile { background: var(--c-surface); border-radius: var(--r-card); box-shadow: var(--card-shadow); overflow: hidden; display: flex; flex-direction: column; }
+.v-tile .v-ph { border-radius: 0; --ratio: 5 / 4; }
+.v-tile__bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding: 12px 12px 12px 16px; font-size: var(--fs-small); font-weight: 700; }
+
+/* 8c. Шаг процесса (ГОТОВИТЬ ЛЕГКО 01–04, Cake comes alive) */
+.v-step { display: flex; flex-direction: column; gap: 12px; }
+.v-step__media { position: relative; }
+.v-step__media .v-ph { --ratio: 4 / 3; }
+.v-step__num { position: absolute; top: 10px; left: 10px; min-width: 34px; height: 34px; padding-inline: 8px; border-radius: var(--r-pill); background: var(--c-brand); color: var(--c-brand-ink); display: grid; place-items: center; font: 700 12px/1 var(--font-body); }
+.v-step__title { font-family: var(--font-body); font-weight: 800; font-size: var(--fs-small); letter-spacing: .08em; text-transform: uppercase; }
+.v-step__text { font-size: var(--fs-caption); color: var(--c-muted); line-height: 1.5; }
+
+/* 8d. Отзыв */
+.v-quote { background: var(--c-surface); border-radius: var(--r-card); box-shadow: var(--card-shadow); padding: var(--space-5); display: flex; gap: 16px; align-items: flex-start; }
+.v-quote .v-ph { width: 56px; flex: none; }
+.v-quote__text { font-size: var(--fs-small); font-style: italic; color: var(--c-ink-2); margin: 6px 0 10px; }
+.v-quote__author { font-size: var(--fs-caption); font-weight: 700; }
+
+/* 8e. Арочная карточка «настроения» (Caké: CHOOSE YOUR MOOD) */
+.v-mood { border-radius: var(--r-arch); background: var(--c-surface); color: var(--c-ink); padding: 28px 16px 20px; display: flex; flex-direction: column; align-items: center; gap: 14px; text-align: center; transition: transform var(--dur-base) var(--ease), background var(--dur-base); }
+.v-mood .v-ph { width: 64px; }
+.v-mood__label { font-size: 11px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; }
+.v-mood:hover, .v-mood[aria-pressed="true"] { transform: translateY(-6px); background: var(--c-brand); color: var(--c-brand-ink); }
+.v-mood[aria-pressed="true"] .btn-icon { background: var(--c-brand-ink); color: var(--c-brand); }
+
+/* ---------- 9. Полоса преимуществ (FAST DELIVERY / EASY RETURNS …) ---------- */
+.v-features { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); }
+.v-feature { display: flex; gap: 14px; align-items: flex-start; padding: var(--space-5); }
+.v-features--divided .v-feature + .v-feature { border-left: 1px solid var(--c-line); }
+.v-features--center .v-feature { flex-direction: column; align-items: center; text-align: center; }
+.v-feature svg { width: 30px; height: 30px; flex: none; stroke-width: 1.3; }
+.v-feature__title { font-size: 12px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; }
+[data-theme="cocoa"] .v-feature__title { text-transform: none; letter-spacing: 0; font-size: var(--fs-small); }
+.v-feature__text { font-size: var(--fs-caption); color: var(--c-muted); margin-top: 2px; }
+
+/* ---------- 10. Баннер-заявление (Печём: «ЕСТЬ ВЕЩИ, КОТОРЫЕ…» + летающие чипы) ---------- */
+.v-statement { position: relative; border-radius: var(--r-section); padding: var(--space-9) var(--space-6); text-align: center; overflow: hidden; }
+.v-statement__chip { position: absolute; }
+
+/* ---------- 11. Пагинатор слайдов (sport-deck) ---------- */
+.v-pager { display: inline-flex; align-items: center; gap: 14px; background: var(--c-inverse-bg); color: var(--c-inverse-muted); padding: 8px 16px; border-radius: 6px; font: 600 11px/1 var(--font-body); }
+.v-pager b { color: var(--c-inverse-ink); font-family: var(--font-sans-display); font-style: italic; font-weight: 900; letter-spacing: -.02em; margin-right: 8px; }
+.v-pager [aria-current] { color: var(--c-inverse-ink); font-weight: 800; }
+
+/* ---------- 12. Текст по кругу (new collection ↻) ---------- */
+.v-ring { width: 160px; aspect-ratio: 1; animation: v-spin 22s linear infinite; }
+.v-ring text { font: 600 11px var(--font-body); letter-spacing: .3em; text-transform: uppercase; fill: currentColor; }
+@keyframes v-spin { to { transform: rotate(360deg); } }
+
+/* ---------- 13. Подвал ---------- */
+.v-footer { padding-block: var(--space-8) var(--space-6); }
+.v-footer__grid { display: grid; gap: var(--space-6); grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); }
+.v-footer h4 { font-size: 11px; font-weight: 800; letter-spacing: .16em; text-transform: uppercase; margin-bottom: 14px; }
+.v-footer ul { list-style: none; padding: 0; display: grid; gap: 8px; font-size: var(--fs-small); color: var(--c-muted); }
+.v-footer__bottom { margin-top: var(--space-7); padding-top: var(--space-5); border-top: 1px solid var(--c-line); display: flex; justify-content: space-between; gap: 16px; font-size: var(--fs-caption); color: var(--c-muted); }
+
+/* ---------- 14. Появление при скролле ---------- */
+.reveal { opacity: 0; transform: translateY(24px); transition: opacity var(--dur-reveal) var(--ease-out), transform var(--dur-reveal) var(--ease-out); }
+.reveal.is-in { opacity: 1; transform: none; }

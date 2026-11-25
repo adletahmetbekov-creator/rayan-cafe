@@ -1,0 +1,272 @@
+/* ==========================================================================
+   Райан · site.css — правки поверх Vitrina. Только семантические токены.
+   Свои классы — с префиксом s-
+   ========================================================================== */
+
+html, body { overflow-x: hidden; }
+html { scroll-behavior: smooth; scroll-padding-top: 84px; }
+
+/* ---------- Иконки в кнопках ---------- */
+.s-ico { width: 18px; height: 18px; flex: none; }
+
+/* ---------- Фото: заглушка .v-ph + картинка поверх, когда файл есть ---------- */
+/* Без JS фото видно сразу; прятать до загрузки — только когда скрипт работает (html.js). */
+.s-photo img {
+  position: absolute; inset: 0; z-index: 1;
+  width: 100%; height: 100%; object-fit: cover;
+  transition: opacity var(--dur-slow) var(--ease);
+}
+html.js .s-photo img { opacity: 0; }
+html.js .s-photo.is-loaded img { opacity: 1; }
+.s-photo.is-missing img { display: none; }
+.v-tile:hover .s-photo img { transform: scale(1.03); transition: transform var(--dur-slow) var(--ease-out), opacity var(--dur-slow) var(--ease); }
+.s-hero { border-radius: var(--r-section); }
+
+/* ---------- Пометка «концепт» ---------- */
+.s-concept {
+  padding: 6px var(--page-margin); text-align: center;
+  background: var(--c-accent); color: var(--c-ink);
+  font-size: 12px; font-weight: 600; letter-spacing: .04em;
+}
+
+/* ---------- Top-bar ---------- */
+.s-topbar a:hover { text-decoration: underline; }
+
+/* ---------- Hero ---------- */
+.s-lead { max-width: 44ch; }
+.s-actions { gap: var(--space-3); }
+
+/* ---------- Меню ---------- */
+.s-menu-note { color: var(--c-ink-2); margin: calc(var(--space-5) * -1) 0 var(--space-6); max-width: 60ch; }
+.s-price { font-weight: 500; font-size: var(--fs-caption); text-align: right; }
+
+/* ---------- О кафе: промо-сплит, фото слева, скругление только справа ---------- */
+.s-promo { display: grid; grid-template-columns: 1fr; gap: var(--space-6); align-items: center; }
+.s-promo__media .v-ph { border-radius: 0 var(--r-section) var(--r-section) 0; }
+.s-promo__text { padding-inline: var(--page-margin); max-width: 640px; }
+@media (min-width: 900px) {
+  .s-promo { grid-template-columns: 6fr 5fr; gap: var(--space-8); }
+  .s-promo__text { padding-inline: 0 var(--page-margin); }
+}
+
+/* ---------- Как связаться: тёмная скруглённая плашка ---------- */
+.s-connect { border-radius: var(--r-section); padding: var(--space-7) var(--space-6); }
+.s-connect__title { margin-bottom: var(--space-5); text-align: center; }
+.s-connect .v-features .v-feature { align-items: center; transition: background var(--dur-base) var(--ease); border-radius: var(--r-card); }
+.s-connect a.v-feature:hover { background: var(--c-surface); }
+.s-connect .v-feature__text { overflow-wrap: anywhere; }
+@media (max-width: 640px) {
+  .s-connect { padding: var(--space-6) var(--space-3); }
+  .s-connect .v-features--divided .v-feature + .v-feature { border-left: 0; border-top: 1px solid var(--c-line); border-radius: 0; }
+}
+
+/* ---------- Контакты ---------- */
+.s-contacts { display: grid; grid-template-columns: 1fr; gap: var(--space-7); align-items: center; }
+@media (min-width: 900px) { .s-contacts { grid-template-columns: 1fr 1fr; gap: var(--space-8); } }
+.s-facts { display: grid; gap: var(--space-4); margin: 0; }
+.s-facts dd { margin: 0; font-size: var(--fs-body-l); font-weight: 600; }
+.s-facts a:hover { text-decoration: underline; }
+.v-footer a:hover { color: var(--c-ink); text-decoration: underline; }
+
+/* ---------- Нижняя панель для телефона ---------- */
+.s-dock { display: none; }
+@media (max-width: 640px) {
+  .s-dock {
+    position: fixed; inset-inline: 0; bottom: 0; z-index: 50;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-3);
+    padding: var(--space-3) var(--space-4);
+    padding-bottom: max(var(--space-3), env(safe-area-inset-bottom));
+    background: var(--c-bg); border-top: 1px solid var(--c-line);
+    box-shadow: var(--shadow-md);
+  }
+  .s-dock .btn { padding-inline: 12px; width: 100%; }
+  /* подвал не прячется под панелью */
+  body { padding-bottom: 84px; }
+
+  .s-topbar { flex-direction: column; justify-content: center; gap: 2px; padding-block: 6px; text-align: center; letter-spacing: .06em; }
+  .v-header .container { grid-template-columns: 1fr auto; }
+  .v-header__logo { font-size: 26px; }
+  .s-actions .btn { flex: 1 1 100%; }
+  .v-footer__bottom { flex-direction: column; }
+}
+
+/* ---------- Без JS появление не прячет контент ---------- */
+html:not(.js) .reveal { opacity: 1; transform: none; }
+
+/* ---------- Без анимаций, если пользователь просит ---------- */
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .reveal { opacity: 1; transform: none; transition: none; }
+  .s-photo img, .v-tile:hover .s-photo img { transition: none; transform: none; }
+}
+
+/* ---------- Меню: 6 тайлов ровно — 3×2 / 2×3 / 1 ---------- */
+.s-menu { grid-template-columns: repeat(3, 1fr); }
+@media (max-width: 900px) { .s-menu { grid-template-columns: repeat(2, 1fr); } }
+@media (max-width: 520px) { .s-menu { grid-template-columns: 1fr; } }
+
+/* ==========================================================================
+   Анимации и интерактив (motion.js по мотивам kstati-coffee)
+   ========================================================================== */
+
+/* ---------- Lenis ---------- */
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+.lenis.lenis-stopped { overflow: hidden; }
+
+/* ---------- С GSAP появление ведёт motion.js, CSS-вариант выключаем ---------- */
+.motion-ok .reveal { opacity: 1; transform: none; transition: none; }
+
+/* ---------- Слова для анимации заголовков ---------- */
+.split-w { display: inline-block; overflow: hidden; vertical-align: top; padding-bottom: .12em; margin-bottom: -.12em; }
+.split-w > span { display: inline-block; will-change: transform; }
+
+/* ---------- Прелоадер ---------- */
+.s-preloader { display: none; }
+html.js:not(.preloader-skip) .s-preloader {
+  position: fixed; inset: 0; z-index: 100;
+  display: grid; place-items: center;
+  background: var(--c-inverse-bg); color: var(--c-inverse-ink);
+  animation: s-preloader-out .6s var(--ease) 2.4s forwards; /* страховка, если скрипты не пришли */
+}
+@keyframes s-preloader-out { to { opacity: 0; visibility: hidden; } }
+.s-preloader__inner { display: grid; justify-items: center; gap: var(--space-2); }
+.s-preloader__word { font-family: var(--font-serif-display); font-size: clamp(56px, 10vw, 120px); line-height: 1; font-style: italic; }
+.s-preloader__script { font-size: var(--fs-eyebrow); letter-spacing: .3em; text-transform: uppercase; color: var(--c-inverse-muted); }
+.s-preloader__bar { display: block; width: 160px; height: 2px; margin-top: var(--space-4); background: var(--c-inverse-muted); overflow: hidden; border-radius: var(--r-pill); }
+.s-preloader__bar i { display: block; height: 100%; background: var(--c-accent); transform-origin: left; transform: scaleX(0); animation: s-fill 2s var(--ease-in-out) forwards; }
+.motion-ok .s-preloader__bar i { animation: none; }
+@keyframes s-fill { to { transform: scaleX(1); } }
+
+/* ---------- Шапка: липкая, прячется при прокрутке вниз ---------- */
+.s-header {
+  position: sticky; top: 0; z-index: 40;
+  background: var(--c-bg);
+  transition: transform var(--dur-slow) var(--ease-out), box-shadow var(--dur-base) var(--ease);
+}
+.s-header.is-scrolled { box-shadow: var(--shadow-sm); }
+.s-header.is-hidden { transform: translateY(-100%); }
+.s-progress {
+  position: absolute; left: 0; right: 0; bottom: 0; height: 2px;
+  background: var(--c-brand); transform: scaleX(0); transform-origin: left;
+}
+.s-tools { display: flex; align-items: center; justify-content: flex-end; gap: var(--space-3); }
+
+/* ---------- Бургер и меню для телефона ---------- */
+.s-burger, .s-mnav__close {
+  display: none; position: relative; width: 44px; height: 44px; flex: none;
+  border: 1px solid var(--c-line); border-radius: var(--r-pill); background: transparent; color: inherit; cursor: pointer;
+}
+.s-burger span, .s-mnav__close span {
+  position: absolute; left: 13px; right: 13px; height: 1.5px; background: currentColor; border-radius: 2px;
+  transition: transform var(--dur-base) var(--ease);
+}
+.s-burger span:first-child { top: 18px; } .s-burger span:last-child { top: 25px; }
+.s-burger:hover span:first-child { transform: translateX(-3px); } .s-burger:hover span:last-child { transform: translateX(3px); }
+@media (max-width: 900px) {
+  .s-burger { display: block; }
+  .v-header__tools .s-burger span { display: block; } /* Vitrina прячет span в инструментах шапки на узком экране */
+}
+
+.s-mnav {
+  position: fixed; inset: 0; z-index: 60;
+  display: flex; flex-direction: column; justify-content: center; gap: var(--space-7);
+  padding: var(--space-8) var(--page-margin) var(--space-6);
+  visibility: hidden; clip-path: inset(0 0 100% 0);
+  transition: clip-path .7s var(--ease-out), visibility 0s linear .7s;
+}
+.s-mnav.is-open { visibility: visible; clip-path: inset(0 0 0 0); transition: clip-path .7s var(--ease-out), visibility 0s; }
+.s-mnav__close { display: block; position: absolute; top: var(--space-4); right: var(--page-margin); border-color: var(--c-inverse-muted); }
+.s-mnav__close span { top: 21px; }
+.s-mnav__close span:first-child { transform: rotate(45deg); } .s-mnav__close span:last-child { transform: rotate(-45deg); }
+.s-mnav__links { display: grid; gap: var(--space-3); }
+.s-mnav__links a {
+  font-family: var(--font-serif-display); font-size: clamp(44px, 12vw, 72px); line-height: 1.05;
+  opacity: 0; transform: translateY(40px);
+  transition: opacity .6s var(--ease-out), transform .8s var(--ease-out);
+}
+.s-mnav.is-open .s-mnav__links a { opacity: 1; transform: none; }
+.s-mnav.is-open .s-mnav__links a:nth-child(1) { transition-delay: .15s; }
+.s-mnav.is-open .s-mnav__links a:nth-child(2) { transition-delay: .22s; }
+.s-mnav.is-open .s-mnav__links a:nth-child(3) { transition-delay: .29s; }
+.s-mnav__links a:hover { font-style: italic; }
+.s-mnav__foot { display: grid; gap: var(--space-1); color: var(--c-inverse-muted); font-size: var(--fs-small); }
+.s-mnav__foot a { color: var(--c-inverse-ink); font-size: var(--fs-body-l); font-weight: 600; }
+
+/* ---------- Первый экран: пар и вращающийся бейдж ---------- */
+.s-hero { overflow: hidden; }
+.s-steam {
+  position: absolute; z-index: 2; left: 31%; top: 30%; width: 14%; height: auto;
+  fill: none; stroke: var(--c-bg); stroke-width: 3; stroke-linecap: round; pointer-events: none;
+}
+.s-steam path { opacity: 0; }
+.s-badge {
+  position: absolute; z-index: 3; left: -36px; bottom: 12%;
+  display: grid; place-items: center; width: 124px; height: 124px;
+  border-radius: 50%; background: var(--c-brand); color: var(--c-brand-ink);
+  box-shadow: var(--shadow-md);
+}
+.s-badge svg { position: absolute; inset: 0; width: 100%; height: 100%; }
+.s-badge text { font-family: var(--font-body); font-size: 10.5px; font-weight: 700; letter-spacing: .22em; fill: currentColor; }
+.s-badge b { font-family: var(--font-serif-display); font-style: italic; font-weight: 400; font-size: 40px; line-height: 1; }
+@media (max-width: 900px) { .s-badge { left: auto; right: 12px; bottom: -28px; width: 96px; height: 96px; } .s-badge b { font-size: 30px; } }
+
+/* ---------- Бегущая строка ---------- */
+.s-marquee {
+  overflow: hidden; padding-block: var(--space-5);
+  border-block: 1px solid var(--c-line); background: var(--c-surface);
+}
+.s-marquee__track { display: flex; align-items: center; gap: var(--space-5); width: max-content; white-space: nowrap; will-change: transform; }
+.s-marquee__track span { font-family: var(--font-serif-display); font-style: italic; font-size: clamp(40px, 6.5vw, 92px); line-height: 1; color: var(--c-ink); }
+.s-marquee__track span:nth-of-type(even) { color: transparent; -webkit-text-stroke: 1.2px var(--c-brand); }
+.s-marquee__track i { font-style: normal; font-size: clamp(18px, 2.4vw, 32px); color: var(--c-accent); }
+html:not(.motion-ok) .s-marquee__track { animation: s-marquee 40s linear infinite; }
+@keyframes s-marquee { to { transform: translateX(-50%); } }
+
+/* ---------- Вкладки меню с «таблеткой» ---------- */
+.s-tabs {
+  position: relative; display: inline-flex; flex-wrap: wrap; gap: 4px; padding: 4px;
+  margin-bottom: var(--space-6);
+  border: 1px solid var(--c-line); border-radius: var(--r-pill); background: var(--c-surface);
+}
+.s-tabs button {
+  position: relative; z-index: 1; border: 0; background: transparent; cursor: pointer;
+  padding: 10px 20px; border-radius: var(--r-pill);
+  font: 600 var(--fs-small) / 1 var(--font-body); color: var(--c-ink-2);
+  transition: color var(--dur-base) var(--ease);
+}
+.s-tabs button:hover { color: var(--c-ink); }
+.s-tabs button[aria-pressed="true"] { color: var(--c-brand-ink); }
+.s-tabs__pill {
+  position: absolute; z-index: 0; top: 4px; bottom: 4px; left: 0; width: 0;
+  border-radius: var(--r-pill); background: var(--c-brand);
+}
+.s-tabs.is-ready .s-tabs__pill { transition: transform .55s var(--ease-out), width .55s var(--ease-out); }
+html:not(.js) .s-tabs { display: none; }
+
+/* ---------- Карточки меню: наклон и блик за курсором ---------- */
+.s-menu { perspective: 1100px; }
+.s-card[hidden] { display: none; }
+.s-card .v-tile { position: relative; height: 100%; transform-style: preserve-3d; will-change: transform; }
+.s-card .v-tile::after {
+  content: ""; position: absolute; inset: 0; z-index: 2; pointer-events: none; opacity: 0;
+  background: radial-gradient(circle at var(--gx, 50%) var(--gy, 50%), color-mix(in srgb, var(--c-surface) 55%, transparent), transparent 55%);
+  transition: opacity var(--dur-slow) var(--ease);
+}
+.s-card:hover .v-tile::after { opacity: 1; }
+
+/* ---------- Подвал ---------- */
+.s-totop:hover { text-decoration: underline; }
+
+@media (max-width: 640px) {
+  .s-tools .btn { display: none; }
+  .s-tabs { display: flex; width: 100%; }
+  .s-tabs button { flex: 1 1 auto; padding-inline: 12px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .s-preloader, html.js:not(.preloader-skip) .s-preloader { display: none; }
+  html:not(.motion-ok) .s-marquee__track { animation: none; }
+  .s-mnav, .s-mnav__links a, .s-tabs__pill, .s-header { transition: none !important; }
+  .s-steam { display: none; }
+}

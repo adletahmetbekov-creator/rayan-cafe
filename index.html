@@ -1,0 +1,257 @@
+<!doctype html>
+<html lang="ru" data-theme="cocoa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Райан — кафе в Шымкенте</title>
+<meta name="description" content="Кафе «Райан» в Шымкенте, ул. Жибек жолы, 67/2. Позвоните или напишите в WhatsApp: +7 702 793 17 11.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Райан — кафе в Шымкенте">
+<meta property="og:description" content="Кафе «Райан», Шымкент, ул. Жибек жолы, 67/2. Позвонить или написать в WhatsApp: +7 702 793 17 11.">
+<meta property="og:locale" content="ru_RU">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236B3A1F'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Georgia,serif' text-anchor='middle' fill='%23F6EDE3'%3E%D0%A0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/site.css">
+<script>
+  document.documentElement.classList.add('js');
+  // Прелоадер — только при первом заходе за сессию
+  try { if (sessionStorage.getItem('rayan-seen')) document.documentElement.classList.add('preloader-skip'); sessionStorage.setItem('rayan-seen', '1'); } catch (e) {}
+</script>
+</head>
+<body>
+<svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+  <!-- Иконки Vitrina (из icons.svg) вставлены в страницу, чтобы работать и при открытии файла двойным кликом -->
+  <symbol id="i-cup" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4 9h13v5a6 6 0 0 1-6 6h-1a6 6 0 0 1-6-6V9zM17 11h1.5a2.5 2.5 0 0 1 0 5H17M8 3v3M12 3v3"/></symbol>
+  <symbol id="i-send" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2 11 13M22 2l-7 20-4-9-9-4 20-7z"/></symbol>
+  <!-- Свои линейные иконки в стиле Vitrina (24x24, stroke currentColor) -->
+  <symbol id="s-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
+  <symbol id="s-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="s-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
+</svg>
+
+<!-- Прелоадер (без GSAP сам исчезает через CSS-анимацию) -->
+<div class="s-preloader" data-preloader aria-hidden="true">
+  <div class="s-preloader__inner">
+    <span class="s-preloader__word">Райан</span>
+    <span class="s-preloader__script">кафе · Шымкент</span>
+    <span class="s-preloader__bar"><i data-preloader-fill></i></span>
+  </div>
+</div>
+
+<!-- Пометка для портфолио -->
+<div class="s-concept">Концепт-сайт для портфолио · не официальный сайт кафе</div>
+
+<!-- 1 · TOP-BAR -->
+<div class="v-topbar">
+  <div class="container s-topbar">
+    <span>Шымкент, ул. Жибек жолы, 67/2</span>
+    <a href="tel:+77027931711">+7 702 793 17 11</a>
+  </div>
+</div>
+
+<!-- 2 · ШАПКА -->
+<header class="v-header v-header--left s-header" data-header>
+  <div class="container">
+    <a class="v-header__logo" href="#top">Райан<small>КАФЕ · ШЫМКЕНТ</small></a>
+    <nav class="v-header__nav" aria-label="Разделы">
+      <a href="#menu">Меню</a><a href="#about">О кафе</a><a href="#contacts">Контакты</a>
+    </nav>
+    <div class="v-header__tools s-tools">
+      <a class="btn btn--sm" href="tel:+77027931711" data-magnetic>Позвонить</a>
+      <button class="s-burger" type="button" aria-expanded="false" aria-controls="s-mnav" aria-label="Открыть меню" data-burger><span></span><span></span></button>
+    </div>
+  </div>
+  <span class="s-progress" data-progress aria-hidden="true"></span>
+</header>
+
+<!-- Меню для телефона -->
+<div class="s-mnav v-inverse" id="s-mnav" data-mnav aria-hidden="true">
+  <button class="s-mnav__close" type="button" aria-label="Закрыть меню" data-mnav-close><span></span><span></span></button>
+  <nav class="s-mnav__links" aria-label="Разделы">
+    <a href="#menu">Меню</a><a href="#about">О кафе</a><a href="#contacts">Контакты</a>
+  </nav>
+  <div class="s-mnav__foot">
+    <a href="tel:+77027931711">+7 702 793 17 11</a>
+    <span>Шымкент, ул. Жибек жолы, 67/2</span>
+  </div>
+</div>
+
+<main id="top">
+
+<!-- 3 · HERO -->
+<section class="section--tight s-hero-wrap" data-hero>
+  <div class="container v-hero-split">
+    <div class="v-hero-split__text stack reveal" data-hero-text>
+      <span class="t-eyebrow t-eyebrow--rule" data-hero-item>Кафе в Шымкенте</span>
+      <h1 class="t-display-xl" data-hero-title>Вкусно, как <span class="t-accent-italic">дома</span></h1>
+      <p class="t-body-l t-ink-2 s-lead" data-hero-item>Тёплая кухня, ароматный чай и стол, за которым хочется задержаться. Позвоните или напишите в WhatsApp — расскажем о меню.</p>
+      <div class="row s-actions" data-hero-item>
+        <a class="btn btn--lg" href="tel:+77027931711" data-magnetic><svg class="s-ico"><use href="#s-phone"/></svg>Позвонить</a>
+        <a class="btn btn--lg btn--outline" href="https://wa.me/77027931711" target="_blank" rel="noopener" data-magnetic><svg class="s-ico"><use href="#i-send"/></svg>WhatsApp</a>
+      </div>
+      <a class="link-arrow" href="#contacts" data-hero-item>Как добраться <span class="arrow">→</span></a>
+    </div>
+    <div class="v-hero-split__media reveal" data-hero-media>
+      <div class="v-ph s-photo s-hero" style="--ratio:5/4" data-label="Фото: уютный стол кафе с горячими блюдами и чаем, тёплый свет"><img src="images/hero.jpg" alt="Накрытый стол в кафе: горячие блюда и чай в тёплом свете">
+        <svg class="s-steam" data-steam viewBox="0 0 120 170" aria-hidden="true">
+          <path d="M30 165c-14-22 14-34 0-58s14-36 0-62"/>
+          <path d="M60 165c-14-22 14-34 0-58s14-36 0-62"/>
+          <path d="M90 165c-14-22 14-34 0-58s14-36 0-62"/>
+        </svg>
+      </div>
+      <span class="s-badge" data-hero-badge aria-hidden="true"><svg viewBox="0 0 120 120"><defs><path id="s-ring-path" d="M60 60m-46 0a46 46 0 1 1 92 0a46 46 0 1 1-92 0"/></defs><text><textPath href="#s-ring-path">ПЛОВ · ЛАГМАН · МАНТЫ · ЧАЙ · САМСА · ШАШЛЫК ·</textPath></text></svg><b>Р</b></span>
+    </div>
+  </div>
+</section>
+
+<!-- Бегущая строка -->
+<div class="s-marquee" data-marquee aria-hidden="true">
+  <div class="s-marquee__track" data-marquee-track>
+    <span>Плов</span><i>✦</i><span>Лагман</span><i>✦</i><span>Манты</span><i>✦</i><span>Шашлык</span><i>✦</i><span>Самса</span><i>✦</i><span>Чай</span><i>✦</i>
+    <span>Плов</span><i>✦</i><span>Лагман</span><i>✦</i><span>Манты</span><i>✦</i><span>Шашлык</span><i>✦</i><span>Самса</span><i>✦</i><span>Чай</span><i>✦</i>
+  </div>
+</div>
+
+<!-- 4 · МЕНЮ -->
+<section class="section" id="menu">
+  <div class="container">
+    <div class="v-section-head v-section-head--long">
+      <h2 class="v-section-head__title t-h2"><span class="btn-icon"><svg><use href="#i-cup"/></svg></span><span data-reveal="words">Меню</span></h2>
+    </div>
+    <p class="s-menu-note t-small"><b>Пример меню — актуальное уточняйте по телефону.</b> Состав и цены кафе подтвердит при звонке.</p>
+    <div class="s-tabs" role="group" aria-label="Разделы меню" data-tabs>
+      <span class="s-tabs__pill" data-tabs-pill aria-hidden="true"></span>
+      <button type="button" aria-pressed="true" data-filter="all">Всё</button>
+      <button type="button" aria-pressed="false" data-filter="hot">Горячее</button>
+      <button type="button" aria-pressed="false" data-filter="bake">Выпечка</button>
+      <button type="button" aria-pressed="false" data-filter="tea">Чай</button>
+    </div>
+    <div class="cards s-menu" style="--card-min:230px" data-menu>
+      <div class="s-card" data-menu-card data-cat="hot">
+        <article class="v-tile reveal">
+          <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: плов в казане, тёплый свет"><img src="images/dish-plov.jpg" alt="Тарелка плова" loading="lazy"></div>
+          <div class="v-tile__bar"><span>Плов</span><span class="t-muted s-price">цена уточняется</span></div>
+        </article>
+      </div>
+      <div class="s-card" data-menu-card data-cat="hot">
+        <article class="v-tile reveal">
+          <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: тарелка лагмана с зеленью"><img src="images/dish-lagman.jpg" alt="Тарелка лагмана" loading="lazy"></div>
+          <div class="v-tile__bar"><span>Лагман</span><span class="t-muted s-price">цена уточняется</span></div>
+        </article>
+      </div>
+      <div class="s-card" data-menu-card data-cat="hot">
+        <article class="v-tile reveal">
+          <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: манты на тарелке, пар"><img src="images/dish-manty.jpg" alt="Тарелка с мантами" loading="lazy"></div>
+          <div class="v-tile__bar"><span>Манты</span><span class="t-muted s-price">цена уточняется</span></div>
+        </article>
+      </div>
+      <div class="s-card" data-menu-card data-cat="hot">
+        <article class="v-tile reveal">
+          <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: шашлык на шпажках с луком"><img src="images/dish-shashlik.jpg" alt="Шашлык на шпажках" loading="lazy"></div>
+          <div class="v-tile__bar"><span>Шашлык</span><span class="t-muted s-price">цена уточняется</span></div>
+        </article>
+      </div>
+      <div class="s-card" data-menu-card data-cat="bake">
+        <article class="v-tile reveal">
+          <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: золотистая самса на доске"><img src="images/dish-samsa.jpg" alt="Самса на доске" loading="lazy"></div>
+          <div class="v-tile__bar"><span>Самса</span><span class="t-muted s-price">цена уточняется</span></div>
+        </article>
+      </div>
+      <div class="s-card" data-menu-card data-cat="tea">
+        <article class="v-tile reveal">
+          <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: чайник и пиала с чаем"><img src="images/dish-tea.jpg" alt="Чайник и пиала с чаем" loading="lazy"></div>
+          <div class="v-tile__bar"><span>Чай</span><span class="t-muted s-price">цена уточняется</span></div>
+        </article>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 5 · О КАФЕ -->
+<section class="section--tight" id="about">
+  <div class="s-promo">
+    <div class="s-promo__media reveal" data-reveal="mask">
+      <div class="v-ph s-photo" style="--ratio:4/3" data-label="Фото: интерьер кафе, тёплый свет, размытый фон"><img src="images/interior.jpg" alt="Интерьер кафе" loading="lazy" data-parallax></div>
+    </div>
+    <div class="s-promo__text stack reveal">
+      <span class="t-eyebrow t-eyebrow--rule">О кафе</span>
+      <h2 class="t-h1" data-reveal="words">Место, куда приятно <span class="t-accent-italic">зайти</span></h2>
+      <p class="t-ink-2" data-reveal="fade">«Райан» — кафе в Шымкенте на улице Жибек жолы. Здесь можно присесть за стол, выбрать блюдо из меню и выпить чаю без спешки.</p>
+      <p class="t-ink-2" data-reveal="fade">Что сейчас в меню и когда мы открыты — уточните по телефону или в WhatsApp, ответим на любой вопрос.</p>
+      <div data-reveal="fade"><a class="btn" href="tel:+77027931711" data-magnetic><svg class="s-ico"><use href="#s-phone"/></svg>Позвонить</a></div>
+    </div>
+  </div>
+</section>
+
+<!-- 6 · КАК СВЯЗАТЬСЯ -->
+<section class="section">
+  <div class="container">
+    <div class="s-connect v-inverse reveal" data-connect>
+      <h2 class="t-h2 s-connect__title" data-reveal="words">Как связаться</h2>
+      <div class="v-features v-features--divided" data-reveal="stagger">
+        <a class="v-feature" href="tel:+77027931711"><svg><use href="#s-phone"/></svg><div><div class="v-feature__title">Позвонить</div><div class="v-feature__text">+7 702 793 17 11</div></div></a>
+        <a class="v-feature" href="https://wa.me/77027931711" target="_blank" rel="noopener"><svg><use href="#i-send"/></svg><div><div class="v-feature__title">WhatsApp</div><div class="v-feature__text">Написать в мессенджер</div></div></a>
+        <a class="v-feature" href="https://2gis.kz/shymkent/search/%D0%96%D0%B8%D0%B1%D0%B5%D0%BA%20%D0%B6%D0%BE%D0%BB%D1%8B%2067%2F2" target="_blank" rel="noopener"><svg><use href="#s-pin"/></svg><div><div class="v-feature__title">Адрес</div><div class="v-feature__text">ул. Жибек жолы, 67/2 · открыть в 2ГИС</div></div></a>
+        <div class="v-feature"><svg><use href="#s-clock"/></svg><div><div class="v-feature__title">Часы работы</div><div class="v-feature__text">уточняются</div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- 7 · КОНТАКТЫ -->
+<section class="section" id="contacts">
+  <div class="container s-contacts">
+    <div class="stack reveal" style="--stack-gap:20px">
+      <span class="t-eyebrow t-eyebrow--rule">Контакты</span>
+      <h2 class="t-h1" data-reveal="words">Приходите в <span class="t-accent-italic">«Райан»</span></h2>
+      <dl class="s-facts" data-reveal="stagger">
+        <div><dt class="t-caption t-muted">Адрес</dt><dd>Шымкент, ул. Жибек жолы, 67/2</dd></div>
+        <div><dt class="t-caption t-muted">Телефон</dt><dd><a href="tel:+77027931711">+7 702 793 17 11</a></dd></div>
+        <div><dt class="t-caption t-muted">Часы работы</dt><dd>уточняются</dd></div>
+      </dl>
+      <div class="row s-actions" data-reveal="fade">
+        <a class="btn" href="tel:+77027931711" data-magnetic><svg class="s-ico"><use href="#s-phone"/></svg>Позвонить</a>
+        <a class="btn btn--outline" href="https://wa.me/77027931711" target="_blank" rel="noopener" data-magnetic><svg class="s-ico"><use href="#i-send"/></svg>Написать в WhatsApp</a>
+      </div>
+      <div class="row s-actions" data-reveal="fade">
+        <a class="link-arrow" href="https://2gis.kz/shymkent/search/%D0%96%D0%B8%D0%B1%D0%B5%D0%BA%20%D0%B6%D0%BE%D0%BB%D1%8B%2067%2F2" target="_blank" rel="noopener">Открыть в 2ГИС <span class="arrow">→</span></a>
+        <a class="link-arrow" href="https://www.google.com/maps/search/?api=1&amp;query=%D0%A8%D1%8B%D0%BC%D0%BA%D0%B5%D0%BD%D1%82%2C%20%D0%96%D0%B8%D0%B1%D0%B5%D0%BA%20%D0%B6%D0%BE%D0%BB%D1%8B%2067%2F2" target="_blank" rel="noopener">Открыть в Google Картах <span class="arrow">→</span></a>
+      </div>
+    </div>
+    <div class="reveal" data-reveal="mask">
+      <div class="v-ph s-photo" style="--ratio:4/3" data-label="Фото: вход в кафе, фасад в тёплом вечернем свете"><img src="images/facade.jpg" alt="Вход в кафе" loading="lazy"></div>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- 8 · ПОДВАЛ -->
+<footer class="v-footer v-inverse">
+  <div class="container">
+    <div class="v-footer__grid">
+      <div><div class="t-h2 s-footer-logo">Райан</div><p class="t-small t-muted" style="margin-top:8px">Кафе · Шымкент</p></div>
+      <div><h4>Адрес</h4><ul><li>Шымкент</li><li>ул. Жибек жолы, 67/2</li></ul></div>
+      <div><h4>Телефон</h4><ul><li><a href="tel:+77027931711">+7 702 793 17 11</a></li><li><a href="https://wa.me/77027931711" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
+      <div><h4>Разделы</h4><ul><li><a href="#menu">Меню</a></li><li><a href="#about">О кафе</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+    </div>
+    <div class="v-footer__bottom"><span>© Кафе «Райан», Шымкент</span><a class="s-totop" href="#top">Наверх ↑</a></div>
+  </div>
+</footer>
+
+<!-- Нижняя панель на телефоне -->
+<div class="s-dock" role="group" aria-label="Связаться с кафе">
+  <a class="btn" href="tel:+77027931711"><svg class="s-ico"><use href="#s-phone"/></svg>Позвонить</a>
+  <a class="btn btn--outline" href="https://wa.me/77027931711" target="_blank" rel="noopener"><svg class="s-ico"><use href="#i-send"/></svg>WhatsApp</a>
+</div>
+
+<script src="js/site.js"></script>
+<!-- Анимации: GSAP + ScrollTrigger + Lenis. Нет интернета — сайт работает без них. -->
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js" defer></script>
+<script src="js/motion.js" defer></script>
+</body>
+</html>

@@ -1,0 +1,152 @@
+/* ==========================================================================
+   VITRINA · base.css — сброс, типографика, сетка, утилиты
+   Подключать после tokens.css
+   ========================================================================== */
+
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; text-size-adjust: 100%; }
+body {
+  margin: 0;
+  background: var(--c-bg);
+  color: var(--c-ink);
+  font-family: var(--font-body);
+  font-size: var(--fs-body);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+}
+img, svg, video { display: block; max-width: 100%; }
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; color: inherit; }
+button { cursor: pointer; background: none; border: 0; padding: 0; }
+h1, h2, h3, h4, h5, p, figure, blockquote, ul, ol { margin: 0; }
+ul[role="list"], ol[role="list"] { list-style: none; padding: 0; }
+:focus-visible { outline: 2px solid var(--c-accent); outline-offset: 3px; }
+::selection { background: var(--c-ink); color: var(--c-bg); }
+
+/* Любой элемент с data-theme получает фон и цвет своей темы */
+[data-theme] { background: var(--c-bg); color: var(--c-ink); }
+
+/* ---------- Инверсная секция (тёмная полоса посреди светлой страницы) ---------- */
+.v-inverse {
+  --c-bg: var(--c-inverse-bg);
+  --c-ink: var(--c-inverse-ink);
+  --c-ink-2: var(--c-inverse-ink);
+  --c-muted: var(--c-inverse-muted);
+  --c-surface: color-mix(in srgb, var(--c-inverse-ink) 7%, var(--c-inverse-bg));
+  --c-surface-2: color-mix(in srgb, var(--c-inverse-ink) 12%, var(--c-inverse-bg));
+  --c-line: color-mix(in srgb, var(--c-inverse-ink) 18%, var(--c-inverse-bg));
+  --c-brand: var(--c-inverse-ink);
+  --c-brand-ink: var(--c-inverse-bg);
+  background: var(--c-bg);
+  color: var(--c-ink);
+}
+
+/* ==========================================================================
+   ТИПОГРАФИКА
+   ========================================================================== */
+.t-mega, .t-display-xl, .t-display-l, .t-h1, .t-h2, .t-h3 {
+  font-family: var(--font-display);
+  font-weight: var(--display-weight);
+  text-transform: var(--display-transform);
+  letter-spacing: var(--display-tracking);
+  text-wrap: balance;
+}
+.t-mega {
+  font-family: var(--font-sans-display);
+  font-weight: 600;
+  font-size: var(--fs-mega);
+  line-height: .82;
+  letter-spacing: var(--tracking-mega);
+  text-transform: uppercase;
+}
+.t-display-xl { font-size: var(--fs-display-xl); line-height: .95; }
+.t-display-l  { font-size: var(--fs-display-l);  line-height: 1; }
+.t-h1 { font-size: var(--fs-h1); line-height: 1.05; }
+.t-h2 { font-size: var(--fs-h2); line-height: 1.1; }
+.t-h3 { font-size: var(--fs-h3); line-height: 1.2; }
+.t-h4 {
+  font-family: var(--font-body);
+  font-size: var(--fs-h4); line-height: 1.3; font-weight: 700;
+}
+.t-body-l  { font-size: var(--fs-body-l); line-height: 1.6; }
+.t-body    { font-size: var(--fs-body); line-height: 1.6; }
+.t-small   { font-size: var(--fs-small); line-height: 1.5; }
+.t-caption { font-size: var(--fs-caption); line-height: 1.4; }
+.t-muted   { color: var(--c-muted); }
+.t-ink-2   { color: var(--c-ink-2); }
+
+/* Надзаголовок: «FASHION THAT MOVES WITH YOU.», «PREMIUM COFFEE EXPERIENCE» */
+.t-eyebrow {
+  font-family: var(--font-body);
+  font-size: var(--fs-eyebrow);
+  font-weight: 600;
+  letter-spacing: var(--tracking-eyebrow);
+  text-transform: uppercase;
+  line-height: 1.7;
+}
+/* Короткая черта под надзаголовком (GAZU, NEW COLLECTION 2024) */
+.t-eyebrow--rule::after {
+  content: ""; display: block; width: 32px; height: 1px;
+  background: currentColor; margin-top: var(--space-3);
+}
+
+/* Разреженное слово «s p o r t», «n e w» */
+.t-spaced {
+  font-family: var(--font-body); font-weight: 400;
+  letter-spacing: var(--tracking-wide); text-transform: lowercase;
+}
+
+/* Акцентное слово внутри заголовка */
+.t-accent-italic { font-family: var(--font-serif-display); font-style: italic; font-weight: 400; text-transform: none; color: var(--c-brand); }
+.t-accent-script { font-family: var(--font-script); font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--c-brand); font-size: .72em; }
+
+/* Контурный текст (HISTORY, NEW, 1 LOW) */
+.t-outline {
+  color: transparent;
+  -webkit-text-stroke: 1.5px currentColor;
+  -webkit-text-fill-color: transparent;
+  /* currentColor для stroke берётся из родителя */
+}
+.t-outline { -webkit-text-stroke-color: var(--c-ink); }
+
+/* Вертикальный текст («do it do it», «B L U E») */
+.t-vertical { writing-mode: vertical-rl; transform: rotate(180deg); letter-spacing: .3em; text-transform: lowercase; }
+.t-stack { display: flex; flex-direction: column; line-height: 1; letter-spacing: 0; }
+
+/* Рукописная пометка (Caké: «Pure indulgence in every bite») */
+.t-note { font-family: var(--font-script); font-size: 1.35rem; line-height: 1.1; color: var(--c-ink-2); transform: rotate(-6deg); display: inline-block; }
+
+/* Длинный текст */
+.prose { max-width: var(--container-text); color: var(--c-ink-2); }
+.prose > * + * { margin-top: 1em; }
+
+/* ==========================================================================
+   СЕТКА И КОНТЕЙНЕРЫ
+   ========================================================================== */
+.container { width: 100%; max-width: calc(var(--container) + var(--page-margin) * 2); margin-inline: auto; padding-inline: var(--page-margin); }
+.container--wide { max-width: calc(var(--container-wide) + var(--page-margin) * 2); }
+.section { padding-block: var(--section-y); }
+.section--tight { padding-block: calc(var(--section-y) * .6); }
+
+.grid { display: grid; gap: var(--gutter); grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.col-12 { grid-column: span 12; }
+@media (min-width: 768px) {
+  .md\:col-3 { grid-column: span 3; }  .md\:col-4 { grid-column: span 4; }
+  .md\:col-5 { grid-column: span 5; }  .md\:col-6 { grid-column: span 6; }
+  .md\:col-7 { grid-column: span 7; }  .md\:col-8 { grid-column: span 8; }
+}
+/* Авто-сетки карточек */
+.cards { display: grid; gap: var(--gutter); grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--card-min, 240px)), 1fr)); }
+
+.stack { display: flex; flex-direction: column; gap: var(--stack-gap, var(--space-4)); }
+.row { display: flex; align-items: center; gap: var(--row-gap, var(--space-4)); flex-wrap: wrap; }
+.between { justify-content: space-between; }
+.center { text-align: center; margin-inline: auto; }
+.divider { height: 1px; background: var(--c-line); border: 0; margin: 0; }
+
+.visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
