@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="ru" data-theme="cocoa">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Заказы — админка «Райан»</title>
+<meta name="robots" content="noindex, nofollow">
+<meta name="referrer" content="no-referrer">
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%236B3A1F'/%3E%3Ctext x='32' y='44' font-size='36' font-family='Georgia,serif' text-anchor='middle' fill='%23F6EDE3'%3E%D0%A0%3C/text%3E%3C/svg%3E">
+<link rel="stylesheet" href="css/tokens.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/components.css">
+<link rel="stylesheet" href="css/admin.css">
+</head>
+<body>
+<div class="a-app" data-admin>
+  <header class="a-head">
+    <div class="a-wrap a-head__row">
+      <p class="a-logo">Райан<small>Заказы</small></p>
+      <div class="a-who" data-who hidden>
+        <span class="a-who__email" data-email></span>
+        <button class="btn btn--sm btn--outline" type="button" data-signout>Выйти</button>
+      </div>
+    </div>
+  </header>
+
+  <p class="a-note" data-local-note hidden>Локальный режим: видны только заказы из этого браузера</p>
+
+  <main class="a-wrap a-main">
+    <p class="a-loading" data-view="loading">Загружаем…</p>
+
+    <section class="a-login" data-view="login" hidden aria-labelledby="login-title">
+      <h1 class="t-h2" id="login-title">Вход в админку</h1>
+      <p class="t-ink-2">Email и пароль администратора из Supabase.</p>
+      <form class="a-login__form" data-login novalidate>
+        <label class="a-label" for="a-email">Email</label>
+        <input class="v-input" id="a-email" name="email" type="email" autocomplete="username" required>
+        <label class="a-label" for="a-password">Пароль</label>
+        <input class="v-input" id="a-password" name="password" type="password" autocomplete="current-password" required>
+        <p class="a-alert" role="alert" data-login-error hidden></p>
+        <button class="btn btn--lg a-login__btn" type="submit" data-login-btn>Войти</button>
+      </form>
+    </section>
+
+    <section class="a-board" data-view="board" hidden aria-label="Заказы">
+      <div class="a-tools">
+        <div class="a-seg" role="group" aria-label="Период">
+          <button type="button" class="a-seg__btn" data-filter="today" aria-pressed="true">Сегодня</button>
+          <button type="button" class="a-seg__btn" data-filter="all" aria-pressed="false">Все</button>
+        </div>
+        <label class="visually-hidden" for="a-search">Поиск по номеру или телефону</label>
+        <input class="v-input a-search" id="a-search" type="search" placeholder="Номер (Р-0042) или телефон" autocomplete="off" data-search>
+        <p class="a-hint" data-sound>Звук новых заказов включится после первого нажатия на странице</p>
+      </div>
+
+      <div class="a-alert a-alert--bar" role="alert" data-error hidden>
+        <span data-error-text></span>
+        <button type="button" class="a-alert__close" data-error-close aria-label="Скрыть сообщение">×</button>
+      </div>
+
+      <div class="a-tabs" role="tablist" aria-label="Статусы">
+        <button type="button" class="a-tab" role="tab" data-tab="new" aria-selected="true">Новые <span class="a-count">0</span></button>
+        <button type="button" class="a-tab" role="tab" data-tab="cooking" aria-selected="false">Готовятся <span class="a-count">0</span></button>
+        <button type="button" class="a-tab" role="tab" data-tab="ready" aria-selected="false">Готовы <span class="a-count">0</span></button>
+        <button type="button" class="a-tab" role="tab" data-tab="done" aria-selected="false">Выданы <span class="a-count">0</span></button>
+      </div>
+
+      <div class="a-cols" data-columns aria-live="polite"></div>
+    </section>
+
+    <noscript><p class="a-alert">Админке нужен JavaScript.</p></noscript>
+  </main>
+</div>
+
+<script src="js/config.js"></script>
+<script src="js/cart-core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

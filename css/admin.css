@@ -1,0 +1,146 @@
+/* ==========================================================================
+   Райан · admin.css — админка владельца. Рабочий инструмент: крупно, читаемо, с телефона.
+   Только семантические токены Vitrina. Классы — с префиксом a-
+   ========================================================================== */
+
+[hidden] { display: none !important; }
+html, body { overflow-x: hidden; }
+body { background: var(--c-bg); color: var(--c-ink); font-size: var(--fs-body-l); }
+
+.a-wrap { width: 100%; max-width: 1600px; margin-inline: auto; padding-inline: var(--space-5); }
+
+/* ---------- Шапка ---------- */
+.a-head { background: var(--c-inverse-bg); color: var(--c-inverse-ink); }
+.a-head__row { display: flex; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 64px; }
+.a-logo { font-family: var(--font-display); font-size: var(--fs-h4); line-height: 1; display: flex; align-items: baseline; gap: var(--space-3); }
+.a-logo small { font-family: var(--font-body); font-size: var(--fs-caption); letter-spacing: var(--tracking-eyebrow); text-transform: uppercase; color: var(--c-inverse-muted); }
+.a-who { display: flex; align-items: center; gap: var(--space-3); min-width: 0; }
+.a-who__email { font-size: var(--fs-small); color: var(--c-inverse-muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.a-who .btn--outline { color: var(--c-inverse-ink); }
+.a-who .btn--outline:hover { --_bg: var(--c-inverse-ink); --_fg: var(--c-inverse-bg); --_bd: var(--c-inverse-ink); }
+
+.a-note {
+  padding: var(--space-3) var(--space-5); text-align: center;
+  background: var(--c-accent); color: var(--c-ink); font-size: var(--fs-small); font-weight: 600;
+}
+
+.a-main { padding-block: var(--space-6) var(--space-9); }
+.a-loading { color: var(--c-muted); }
+
+/* ---------- Вход ---------- */
+.a-login { max-width: 420px; margin: var(--space-8) auto 0; }
+.a-login__form { display: grid; gap: var(--space-2); margin-top: var(--space-6); }
+.a-label { font-size: var(--fs-small); font-weight: 600; margin-top: var(--space-3); }
+.a-login__btn { margin-top: var(--space-5); width: 100%; }
+
+/* ---------- Сообщения ---------- */
+.a-alert {
+  padding: var(--space-3) var(--space-4); border-radius: var(--r-md);
+  background: var(--c-surface); border: 1px solid var(--c-brand); color: var(--c-brand);
+  font-size: var(--fs-small); font-weight: 600;
+}
+.a-alert--bar { display: flex; align-items: center; justify-content: space-between; gap: var(--space-3); margin-bottom: var(--space-4); }
+.a-alert__close { flex: none; width: 36px; height: 36px; border-radius: var(--r-pill); font-size: 22px; line-height: 1; color: inherit; }
+.a-alert__close:hover { background: var(--c-surface-2); }
+.a-hint { flex-basis: 100%; font-size: var(--fs-caption); color: var(--c-muted); }
+
+/* ---------- Панель: период и поиск ---------- */
+.a-tools { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-3); margin-bottom: var(--space-5); }
+.a-seg { display: inline-flex; padding: 4px; border-radius: var(--r-pill); background: var(--c-surface-2); flex: none; }
+.a-seg__btn {
+  height: 40px; padding-inline: var(--space-5); border-radius: var(--r-pill);
+  font-weight: 600; font-size: var(--fs-small); color: var(--c-ink-2);
+}
+.a-seg__btn[aria-pressed="true"] { background: var(--c-surface); color: var(--c-ink); box-shadow: var(--shadow-sm); }
+.a-search { flex: 1 1 260px; max-width: 420px; min-width: 0; }
+
+/* ---------- Вкладки (телефон) и колонки ---------- */
+.a-count {
+  display: inline-grid; place-items: center; min-width: 26px; height: 26px; padding-inline: 8px;
+  border-radius: var(--r-pill); background: var(--c-surface-2); color: var(--c-ink);
+  font: 700 var(--fs-caption)/1 var(--font-body);
+}
+.a-tabs { display: none; }
+.a-cols { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--space-4); align-items: start; }
+.a-col { background: var(--c-surface-2); border-radius: var(--r-lg); padding: var(--space-3); min-width: 0; display: grid; gap: var(--space-3); }
+.a-col__title { display: flex; align-items: center; justify-content: space-between; gap: var(--space-2); padding: var(--space-2) var(--space-2) 0; font: 700 var(--fs-body)/1.2 var(--font-body); }
+.a-col__title .a-count { background: var(--c-surface); }
+.a-col[data-status="new"] .a-col__title .a-count { background: var(--c-brand); color: var(--c-brand-ink); }
+.a-col__empty { padding: var(--space-4) var(--space-2); color: var(--c-muted); font-size: var(--fs-small); }
+
+/* ---------- Карточка заказа ---------- */
+.a-card {
+  background: var(--c-surface); border: 2px solid transparent; border-radius: var(--r-md);
+  padding: var(--space-4); display: grid; gap: var(--space-2); min-width: 0;
+  box-shadow: var(--shadow-sm); transition: border-color var(--dur-base) var(--ease), opacity var(--dur-base);
+}
+.a-card.is-fresh { border-color: var(--c-accent); animation: a-pulse 1.4s var(--ease) 3; }
+.a-card.is-busy { opacity: .6; }
+@keyframes a-pulse { 50% { box-shadow: 0 0 0 6px color-mix(in srgb, var(--c-accent) 45%, transparent); } }
+
+.a-card__head { display: flex; align-items: center; flex-wrap: wrap; gap: var(--space-2); }
+.a-card__no { font: 700 var(--fs-h4)/1 var(--font-body); letter-spacing: .01em; }
+.a-card__ago { margin-left: auto; font-size: var(--fs-small); color: var(--c-muted); }
+.a-tag {
+  display: inline-flex; align-items: center; height: 22px; padding-inline: 8px; border-radius: var(--r-pill);
+  border: 1px solid var(--c-line); color: var(--c-ink-2); font-size: var(--fs-caption); font-weight: 700; text-transform: uppercase; letter-spacing: .06em;
+}
+.a-tag--new { background: var(--c-accent); border-color: var(--c-accent); color: var(--c-ink); }
+
+.a-card__name { font-weight: 700; font-size: var(--fs-body-l); overflow-wrap: anywhere; }
+.a-card__contact { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2) var(--space-3); }
+.a-card__phone { font-weight: 600; color: var(--c-brand); text-decoration: underline; text-underline-offset: 3px; white-space: nowrap; }
+.a-card__method { font-size: var(--fs-body); color: var(--c-ink-2); }
+.a-card__items { display: grid; gap: 4px; padding: var(--space-2) 0; border-block: 1px solid var(--c-line); list-style: none; margin: 0; }
+.a-card__items li { display: flex; justify-content: space-between; gap: var(--space-3); font-size: var(--fs-body); overflow-wrap: anywhere; }
+.a-card__qty { font-weight: 700; white-space: nowrap; }
+.a-card__total { display: flex; justify-content: space-between; gap: var(--space-3); }
+.a-card__comment {
+  padding: var(--space-2) var(--space-3); border-radius: var(--r-sm); background: var(--c-bg);
+  font-size: var(--fs-small); color: var(--c-ink-2); overflow-wrap: anywhere; white-space: pre-line;
+}
+.a-card__actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-2); margin-top: var(--space-2); }
+.a-card__next { flex: 1 1 100%; height: 52px; padding-inline: var(--space-4); }
+.a-card__del {
+  margin-left: auto; height: 38px; padding-inline: var(--space-3); border-radius: var(--r-pill);
+  font-size: var(--fs-small); font-weight: 600; color: var(--c-brand);
+}
+.a-card__del:hover { background: var(--c-surface-2); }
+.a-card button:disabled { cursor: progress; }
+.a-card button:focus-visible, .a-seg__btn:focus-visible, .a-tab:focus-visible, .a-alert__close:focus-visible { outline: 2px solid var(--c-ink); outline-offset: 2px; }
+
+/* ---------- Планшет: две колонки ---------- */
+@media (max-width: 1100px) {
+  .a-cols { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* ---------- Телефон: вкладки вместо колонок ---------- */
+@media (max-width: 760px) {
+  .a-wrap { padding-inline: var(--space-4); }
+  .a-main { padding-top: var(--space-4); }
+  .a-search { flex-basis: 100%; max-width: none; }
+  .a-tabs {
+    display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 4px;
+    position: sticky; top: 0; z-index: 5; margin: 0 calc(var(--space-4) * -1) var(--space-3);
+    padding: var(--space-2) var(--space-4); background: var(--c-bg); border-bottom: 1px solid var(--c-line);
+  }
+  .a-tab {
+    display: flex; flex-direction: column; align-items: center; gap: 4px; min-width: 0;
+    padding: var(--space-2) 2px; border-radius: var(--r-md);
+    font-size: var(--fs-caption); font-weight: 700; color: var(--c-ink-2);
+  }
+  .a-tab[aria-selected="true"] { background: var(--c-inverse-bg); color: var(--c-inverse-ink); }
+  .a-tab[aria-selected="true"] .a-count { background: var(--c-accent); }
+  .a-cols { grid-template-columns: minmax(0, 1fr); }
+  .a-cols[data-active="new"] .a-col:not([data-status="new"]),
+  .a-cols[data-active="cooking"] .a-col:not([data-status="cooking"]),
+  .a-cols[data-active="ready"] .a-col:not([data-status="ready"]),
+  .a-cols[data-active="done"] .a-col:not([data-status="done"]) { display: none; }
+  .a-col { background: none; padding: 0; }
+  .a-col__title { display: none; }
+  .a-head__row { min-height: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-card, .a-card.is-fresh { animation: none; transition: none; }
+}

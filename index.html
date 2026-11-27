@@ -14,6 +14,7 @@
 <link rel="stylesheet" href="css/base.css">
 <link rel="stylesheet" href="css/components.css">
 <link rel="stylesheet" href="css/site.css">
+<link rel="stylesheet" href="css/cart.css">
 <script>
   document.documentElement.classList.add('js');
   // Прелоадер — только при первом заходе за сессию
@@ -28,6 +29,7 @@
   <!-- Свои линейные иконки в стиле Vitrina (24x24, stroke currentColor) -->
   <symbol id="s-phone" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></symbol>
   <symbol id="s-pin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M12 21s7-6.2 7-11.5a7 7 0 0 0-14 0C5 14.8 12 21 12 21z"/><circle cx="12" cy="9.5" r="2.5"/></symbol>
+  <symbol id="s-bag" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1 12H6L5 8z"/><path d="M9 10V7a3 3 0 0 1 6 0v3"/></symbol>
   <symbol id="s-clock" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="8.5"/><path d="M12 7v5l3 2"/></symbol>
 </svg>
 
@@ -129,37 +131,37 @@
       <button type="button" aria-pressed="false" data-filter="tea">Чай</button>
     </div>
     <div class="cards s-menu" style="--card-min:230px" data-menu>
-      <div class="s-card" data-menu-card data-cat="hot">
+      <div class="s-card" data-menu-card data-cat="hot" data-id="plov" data-price="">
         <article class="v-tile reveal">
           <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: плов в казане, тёплый свет"><img src="images/dish-plov.jpg" alt="Тарелка плова" loading="lazy"></div>
           <div class="v-tile__bar"><span>Плов</span><span class="t-muted s-price">цена уточняется</span></div>
         </article>
       </div>
-      <div class="s-card" data-menu-card data-cat="hot">
+      <div class="s-card" data-menu-card data-cat="hot" data-id="lagman" data-price="">
         <article class="v-tile reveal">
           <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: тарелка лагмана с зеленью"><img src="images/dish-lagman.jpg" alt="Тарелка лагмана" loading="lazy"></div>
           <div class="v-tile__bar"><span>Лагман</span><span class="t-muted s-price">цена уточняется</span></div>
         </article>
       </div>
-      <div class="s-card" data-menu-card data-cat="hot">
+      <div class="s-card" data-menu-card data-cat="hot" data-id="manty" data-price="">
         <article class="v-tile reveal">
           <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: манты на тарелке, пар"><img src="images/dish-manty.jpg" alt="Тарелка с мантами" loading="lazy"></div>
           <div class="v-tile__bar"><span>Манты</span><span class="t-muted s-price">цена уточняется</span></div>
         </article>
       </div>
-      <div class="s-card" data-menu-card data-cat="hot">
+      <div class="s-card" data-menu-card data-cat="hot" data-id="shashlik" data-price="">
         <article class="v-tile reveal">
           <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: шашлык на шпажках с луком"><img src="images/dish-shashlik.jpg" alt="Шашлык на шпажках" loading="lazy"></div>
           <div class="v-tile__bar"><span>Шашлык</span><span class="t-muted s-price">цена уточняется</span></div>
         </article>
       </div>
-      <div class="s-card" data-menu-card data-cat="bake">
+      <div class="s-card" data-menu-card data-cat="bake" data-id="samsa" data-price="">
         <article class="v-tile reveal">
           <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: золотистая самса на доске"><img src="images/dish-samsa.jpg" alt="Самса на доске" loading="lazy"></div>
           <div class="v-tile__bar"><span>Самса</span><span class="t-muted s-price">цена уточняется</span></div>
         </article>
       </div>
-      <div class="s-card" data-menu-card data-cat="tea">
+      <div class="s-card" data-menu-card data-cat="tea" data-id="tea" data-price="">
         <article class="v-tile reveal">
           <div class="v-ph s-photo" style="--ratio:5/4" data-label="Фото: чайник и пиала с чаем"><img src="images/dish-tea.jpg" alt="Чайник и пиала с чаем" loading="lazy"></div>
           <div class="v-tile__bar"><span>Чай</span><span class="t-muted s-price">цена уточняется</span></div>
@@ -235,19 +237,119 @@
       <div><div class="t-h2 s-footer-logo">Райан</div><p class="t-small t-muted" style="margin-top:8px">Кафе · Шымкент</p></div>
       <div><h4>Адрес</h4><ul><li>Шымкент</li><li>ул. Жибек жолы, 67/2</li></ul></div>
       <div><h4>Телефон</h4><ul><li><a href="tel:+77027931711">+7 702 793 17 11</a></li><li><a href="https://wa.me/77027931711" target="_blank" rel="noopener">WhatsApp</a></li></ul></div>
-      <div><h4>Разделы</h4><ul><li><a href="#menu">Меню</a></li><li><a href="#about">О кафе</a></li><li><a href="#contacts">Контакты</a></li></ul></div>
+      <div><h4>Разделы</h4><ul><li><a href="#menu">Меню</a></li><li><a href="#about">О кафе</a></li><li><a href="#contacts">Контакты</a></li><li><a href="order.html">Статус заказа</a></li><li><a href="privacy.html">Как мы храним данные</a></li></ul></div>
     </div>
     <div class="v-footer__bottom"><span>© Кафе «Райан», Шымкент</span><a class="s-totop" href="#top">Наверх ↑</a></div>
   </div>
 </footer>
 
-<!-- Нижняя панель на телефоне -->
-<div class="s-dock" role="group" aria-label="Связаться с кафе">
+<!-- Нижняя панель на телефоне: Корзина · Позвонить · WhatsApp -->
+<div class="s-dock" role="group" aria-label="Корзина и связь с кафе">
+  <button class="btn btn--light s-dock__cart" type="button" data-cart-open aria-label="Корзина"><svg class="s-ico"><use href="#s-bag"/></svg><span class="s-dock__label">Корзина</span><b class="s-cart-badge" data-cart-count hidden>0</b></button>
   <a class="btn" href="tel:+77027931711"><svg class="s-ico"><use href="#s-phone"/></svg>Позвонить</a>
   <a class="btn btn--outline" href="https://wa.me/77027931711" target="_blank" rel="noopener"><svg class="s-ico"><use href="#i-send"/></svg>WhatsApp</a>
 </div>
 
+<!-- Корзина: плавающая кнопка на компьютере (на телефоне — в нижней панели) -->
+<button class="btn btn--lg s-cartfab" type="button" data-cart-open data-cart-fab hidden aria-label="Корзина"><svg class="s-ico"><use href="#s-bag"/></svg>Корзина<b class="s-cart-badge" data-cart-count hidden>0</b></button>
+<p class="visually-hidden" aria-live="polite" data-cart-live></p>
+
+<!-- Панель корзины: корзина → оформление → «Заказ принят» -->
+<div class="s-drawer" data-cart hidden>
+  <div class="s-drawer__backdrop" data-cart-close></div>
+  <section class="s-drawer__panel" role="dialog" aria-modal="true" aria-labelledby="s-cart-title" data-cart-panel data-lenis-prevent>
+    <header class="s-drawer__head">
+      <h2 class="t-h3" id="s-cart-title" tabindex="-1" data-cart-title>Корзина</h2>
+      <button class="s-drawer__close" type="button" aria-label="Закрыть корзину" data-cart-close><span></span><span></span></button>
+    </header>
+
+    <div class="s-drawer__step" data-step="cart">
+      <div class="s-drawer__body">
+        <div class="s-cart-empty" data-cart-empty>
+          <p class="t-h4">Корзина пуста</p>
+          <p class="t-small t-muted">Выберите блюда в меню — кнопка «В корзину» есть у каждого.</p>
+          <a class="btn btn--outline" href="#menu" data-cart-tomenu>Перейти к меню</a>
+        </div>
+        <ul class="s-cart-list" data-cart-list></ul>
+      </div>
+      <footer class="s-drawer__foot" data-cart-foot>
+        <div class="s-cart-total"><span>Итого</span><b data-cart-total>Стоимость подтвердит кафе</b></div>
+        <button class="btn btn--lg s-wide" type="button" data-cart-checkout>Оформить заказ</button>
+      </footer>
+    </div>
+
+    <form class="s-drawer__step s-checkout" data-step="checkout" data-checkout novalidate hidden>
+      <div class="s-drawer__body">
+        <button class="s-back" type="button" data-cart-back>← К корзине</button>
+        <div class="s-field">
+          <label class="s-field__label" for="co-name">Имя</label>
+          <input class="v-input" id="co-name" name="name" type="text" autocomplete="given-name" maxlength="60" aria-describedby="co-name-err">
+          <p class="s-field__err" id="co-name-err" data-err="name"></p>
+        </div>
+        <div class="s-field">
+          <label class="s-field__label" for="co-phone">Телефон</label>
+          <input class="v-input" id="co-phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="+7 (7__) ___-__-__" maxlength="18" aria-describedby="co-phone-err">
+          <p class="s-field__err" id="co-phone-err" data-err="phone"></p>
+        </div>
+        <fieldset class="s-field s-choice" data-field="method" aria-describedby="co-method-err">
+          <legend class="s-field__label">Как получить</legend>
+          <label class="s-choice__opt"><input type="radio" name="method" value="takeaway"><span>Навынос</span></label>
+          <label class="s-choice__opt"><input type="radio" name="method" value="hall"><span>В зале</span></label>
+          <p class="s-field__err" id="co-method-err" data-err="method"></p>
+        </fieldset>
+        <div class="s-field" data-when="takeaway" hidden>
+          <label class="s-field__label" for="co-time">К какому времени</label>
+          <select class="v-input s-select" id="co-time" name="time" aria-describedby="co-time-err"><option value="asap">Как можно скорее</option></select>
+          <p class="s-field__err" id="co-time-err" data-err="time"></p>
+        </div>
+        <div class="s-field" data-when="hall" hidden>
+          <label class="s-field__label" for="co-table">Номер стола</label>
+          <input class="v-input s-narrow" id="co-table" name="table" type="text" inputmode="numeric" maxlength="2" autocomplete="off" aria-describedby="co-table-err">
+          <p class="s-field__err" id="co-table-err" data-err="table"></p>
+        </div>
+        <div class="s-field">
+          <label class="s-field__label" for="co-comment">Комментарий <span class="t-muted">— необязательно</span></label>
+          <textarea class="v-input s-textarea" id="co-comment" name="comment" rows="3" maxlength="300" aria-describedby="co-comment-err co-comment-count"></textarea>
+          <p class="s-field__hint t-caption t-muted" id="co-comment-count" data-comment-count></p>
+          <p class="s-field__err" id="co-comment-err" data-err="comment"></p>
+        </div>
+        <div class="s-field">
+          <label class="s-consent"><input type="checkbox" name="consent" aria-describedby="co-consent-err"><span>Согласен(на) на обработку имени и телефона для связи по заказу · <a href="privacy.html" target="_blank" rel="noopener">как мы храним данные</a></span></label>
+          <p class="s-field__err" id="co-consent-err" data-err="consent"></p>
+        </div>
+      </div>
+      <footer class="s-drawer__foot">
+        <p class="s-demo" data-demo-note>Демо: заказ увидит только владелец сайта, кафе его не получит и не приготовит</p>
+        <p class="s-form-error" role="alert" data-form-error hidden></p>
+        <p class="t-caption t-muted" data-consent-hint>Отметьте согласие, чтобы оформить заказ</p>
+        <button class="btn btn--lg s-wide" type="submit" data-submit disabled>Оформить заказ</button>
+      </footer>
+    </form>
+
+    <div class="s-drawer__step s-done" data-step="done" hidden>
+      <div class="s-drawer__body">
+        <p class="t-eyebrow">Номер заказа</p>
+        <p class="s-done__no" data-done-number></p>
+        <p class="s-done__method" data-done-method></p>
+        <ul class="s-done__list" data-done-list></ul>
+        <p class="s-cart-total"><span>Итого</span><b data-done-total></b></p>
+        <p class="s-demo" data-demo-note>Демо: заказ увидит только владелец сайта, кафе его не получит и не приготовит</p>
+        <a class="link-arrow" href="order.html" data-done-status>Следить за статусом заказа <span class="arrow">→</span></a>
+      </div>
+      <footer class="s-drawer__foot">
+        <a class="btn btn--lg s-wide" href="tel:+77027931711"><svg class="s-ico"><use href="#s-phone"/></svg>Позвонить в кафе</a>
+        <button class="btn btn--lg btn--outline s-wide" type="button" data-cart-close>Вернуться на сайт</button>
+      </footer>
+    </div>
+  </section>
+</div>
+
 <script src="js/site.js"></script>
+<!-- Заказ: настройка, логика, хранилище, корзина. Без интернета работает в локальном режиме. -->
+<script src="js/config.js"></script>
+<script src="js/cart-core.js"></script>
+<script src="js/store.js"></script>
+<script src="js/cart-ui.js"></script>
 <!-- Анимации: GSAP + ScrollTrigger + Lenis. Нет интернета — сайт работает без них. -->
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js" defer></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js" defer></script>

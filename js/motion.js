@@ -72,9 +72,13 @@
     gsap.ticker.add(function (time) { lenis.raf(time * 1000); });
     gsap.ticker.lagSmoothing(0);
 
-    doc.addEventListener('mnav:toggle', function (e) {
+    // Меню для телефона и панель корзины останавливают прокрутку страницы
+    var toggle = function (e) {
       if (e.detail && e.detail.open) lenis.stop(); else lenis.start();
-    });
+    };
+    doc.addEventListener('mnav:toggle', toggle);
+    doc.addEventListener('cart:toggle', toggle);
+    if (root.classList.contains('cart-open')) lenis.stop(); // корзину открыли до загрузки GSAP
   }
 
   // Якоря — плавно, с учётом шапки

@@ -79,6 +79,7 @@ html.js .s-photo.is-loaded img { opacity: 1; }
     background: var(--c-bg); border-top: 1px solid var(--c-line);
     box-shadow: var(--shadow-md);
   }
+  html.js .s-dock { grid-template-columns: auto 1fr 1fr; gap: var(--space-2); } /* + кнопка корзины */
   .s-dock .btn { padding-inline: 12px; width: 100%; }
   /* подвал не прячется под панелью */
   body { padding-bottom: 84px; }
